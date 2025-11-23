@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотогалерея</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-info {
+            padding: 15px;
+        }
+
+        .photo-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #2575fc;
+        }
+
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Дроздов Андрей Вячеславович 17.02.1970</h1>
+        <p class="subtitle">file:///C:/Users/mosto/OneDrive/Рабочий%20стол/Untitled-11.html - текст репа уроки пузо (вставить ссылку в интенет)</p>
+    </header>
+
+    <div class="container">
+        <div class="gallery">
+            <!-- Фотографии будут добавлены с помощью JavaScript -->
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            МОСКВА УЛ РОЖДЕСТВЕНСКАЯ 31.</p>
+    </footer>
+
+    <script>
+        // Массив с данными фотографий
+        const photos = [
+            { id: 1, src: 'photo_2025-11-20_15-38-59.jpg', title: "Генерал пузо тянка" },
+            { id: 2, src: 'photo_2025-11-21_23-37-37.jpg', title: 'Пузико генеральчика грязненькое' },
+            { id: 3, src: 'photo_2025-11-21_23-37-35.jpg', title: 'Грязный генерал ' },
+            { id: 4, src: 'photo_2025-11-22_00-18-12.jpg', title: 'Генерал пузо уфф' },
+            { id: 5, src: 'photo_2025-11-21_23-37-36.jpg', title: 'Генерал Дроздов с пузом и настоечкой' },
+            { id: 6, src: 'photo_2025-11-22_00-23-06.jpg', title: 'Шарик и Дроздов' },
+            { id: 7, src: 'photo_2025-11-22_00-24-35.jpg', title: 'Потоп самого Дрозда - Генерала Пузо!' },
+            { id: 8, src: 'photo_2025-11-21_23-37-37 (2).jpg', title: 'Гэнгстер с букетиком' },
+            { id: 9, src: 'photo_2025-11-21_23-37-38.jpg', title: 'сильный дрозд' },
+            { id: 10, src: 'photo_2025-11-21_23-37-40.jpg', title: 'разпузотряс' },
+            { id: 11, src: 'photo_2025-11-21_23-37-38 (2).jpg', title: 'Серебряный значок и генерал пузо' },
+            { id: 12, src: 'photo_2025-11-22_00-18-19.jpg', title: 'поплавун' },
+            { id: 13, src: 'photo_2025-11-21_23-37-39.jpg', title: 'Водопад' },
+            { id: 14, src: 'photo_2025-11-21_23-37-36 (2).jpg', title: 'Пузо от генерала' },
+            { id: 15, src: 'photo_2025-11-21_23-37-40 (2).jpg', title: 'малыш по имени дрозд' },
+            { id: 16, src: 'photo_2025-11-21_22-29-53.jpg', title: 'шашлык и сиська' },
+            { id: 17, src: 'photo_2025-11-21_23-37-41.jpg', title: 'мем - нормально' },
+            { id: 18, src: 'photo_2025-11-21_23-37-43.jpg', title: 'генерал бах' },
+            { id: 19, src: 'photo_2025-11-21_23-37-42.jpg', title: 'генерал первый' },
+            { id: 20, src: 'photo_2025-11-21_23-37-45.jpg', title: 'пузо и нн тип' }
+        ];
+
+        // Функция для отображения фотографий
+        function displayPhotos() {
+            const gallery = document.querySelector('.gallery');
+            gallery.innerHTML = '';
+
+            photos.forEach(photo => {
+                const photoCard = document.createElement('div');
+                photoCard.className = 'photo-card';
+                photoCard.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+                    <div class="photo-info">
+                        <div class="photo-title">${photo.title}</div>
+                    </div>
+                `;
+                
+                // Добавляем обработчик клика для открытия модального окна
+                photoCard.querySelector('img').addEventListener('click', () => {
+                    openModal(photo.src, photo.title);
+                });
+                
+                gallery.appendChild(photoCard);
+            });
+        }
+
+        // Функция для открытия модального окна с изображением
+        function openModal(src, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = src;
+            modalImage.alt = title;
+            modal.style.display = 'flex';
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            // Отображаем все фотографии при загрузке
+            displayPhotos();
+            
+            // Добавляем обработчик для закрытия модального окна
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            
+            // Закрываем модальное окно при клике вне изображения
+            document.getElementById('imageModal').addEventListener('click', (e) => {
+                if (e.target.id === 'imageModal') {
+                    closeModal();
+                }
+            });
+            
+            // Закрываем модальное окно при нажатии клавиши Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
